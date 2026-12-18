@@ -526,18 +526,23 @@ class MainActivity : Activity() {
         canvas.drawColor(Color.WHITE)
         var y = margin + 20f
 
-        fun buildLayout(text: String, paint: Paint): StaticLayout {
-            return if (Build.VERSION.SDK_INT >= 23) {
-                StaticLayout.Builder.obtain(text, 0, text.length, paint, contentWidth)
-                    .setAlignment(Layout.Alignment.ALIGN_NORMAL)
-                    .setTextDirection(TextDirectionHeuristics.RTL)
-                    .setIncludePad(false)
-                    .build()
-            } else {
-                StaticLayout(text, paint, contentWidth, Layout.Alignment.ALIGN_NORMAL, 1f, 0f, false)
-            }
-        }
 
+fun buildLayout(text: String, paint: Paint): StaticLayout {
+    val tp = android.text.TextPaint(paint)
+    return if (Build.VERSION.SDK_INT >= 23) {
+        StaticLayout.Builder.obtain(text, 0, text.length, tp, contentWidth)
+            .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+            .setTextDirection(TextDirectionHeuristics.RTL)
+            .setIncludePad(false)
+            .build()
+    } else {
+        StaticLayout(text, tp, contentWidth, Layout.Alignment.ALIGN_NORMAL, 1f, 0f, false)
+    }
+}
+
+
+
+        
         fun drawLine(text: String, paint: Paint) {
             val layout = buildLayout(text, paint)
             if (y + layout.height > pageHeight - margin) {
