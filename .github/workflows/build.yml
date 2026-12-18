@@ -22,9 +22,10 @@ jobs:
         with:
           gradle-version: '8.5'
 
-      - name: Prepare Android SDK
+      - name: Install Android SDK components
         run: |
           export ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          export ANDROID_SDK_ROOT=$ANDROID_HOME
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           SDKMANAGER=$(which sdkmanager || find "$ANDROID_HOME" -name sdkmanager 2>/dev/null | head -n 1)
           if [ -n "$SDKMANAGER" ]; then
